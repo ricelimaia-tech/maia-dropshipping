@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Maia Dropshipping — Painel funcional local</title>
+<style>
+:root{--bg:#f4f5fb;--panel:#fff;--ink:#20243a;--muted:#737991;--purple:#6546d7;--purple2:#211747;--line:#e8e9f1;--green:#16845b;--red:#b9384b;--amber:#916514}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font:15px Arial,sans-serif;color:var(--ink)}
+header{background:var(--purple2);color:#fff;padding:19px 25px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+header strong{font-size:21px}header small{color:#d9d1ff}
+.layout{display:flex;min-height:calc(100vh - 68px)}nav{width:220px;background:#fff;padding:18px 12px;border-right:1px solid var(--line);flex-shrink:0}
+nav button{display:block;width:100%;text-align:left;border:0;background:transparent;padding:13px;border-radius:9px;color:#41465e;cursor:pointer;margin:3px 0}
+nav button.active,nav button:hover{background:#f0ecff;color:var(--purple);font-weight:bold}
+main{padding:26px;width:100%;max-width:1400px;margin:auto}
+h1{font-size:25px;margin:0 0 6px}.sub{color:var(--muted);margin-bottom:22px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin:20px 0}
+.card,.panel{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:18px}
+.card span{color:var(--muted);font-size:13px}.card b{display:block;font-size:25px;margin-top:9px}
+.panel{margin-top:16px;overflow:auto}.panel h2,.panel h3{margin-top:0}
+.toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin:16px 0}
+form{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+label{display:flex;flex-direction:column;gap:6px;color:#50556d;font-size:13px}
+input,select,textarea{width:100%;padding:11px;border:1px solid #dfe1eb;border-radius:8px;background:#fff;color:var(--ink);font:14px Arial}
+textarea{min-height:72px;resize:vertical}
+button{font:inherit}.action{background:var(--purple);color:#fff;border:0;border-radius:8px;padding:10px 14px;cursor:pointer}
+.action.secondary{background:#eeeafd;color:var(--purple)}.action.danger{background:#fff0f1;color:var(--red)}
+.action:disabled{opacity:.5;cursor:not-allowed}
+table{border-collapse:collapse;width:100%;min-width:660px}th,td{text-align:left;padding:12px;border-bottom:1px solid var(--line);vertical-align:middle}th{color:var(--muted);font-size:13px}
+.tag{display:inline-block;background:#e9f7f0;color:var(--green);padding:5px 8px;border-radius:20px;font-size:12px}
+.tag.gray{background:#f0f1f5;color:#60657b}.tag.warn{background:#fff5df;color:var(--amber)}.tag.red{background:#fff0f1;color:var(--red)}
+.notice{background:#fff8e7;border:1px solid #f3dfaa;color:#73571b;padding:13px;border-radius:10px;line-height:1.45}
+.hidden{display:none!important}.muted{color:var(--muted)}.empty{text-align:center;color:var(--muted);padding:24px}
+.row-actions{display:flex;gap:6px;flex-wrap:wrap}.small{font-size:12px}.profit{color:var(--green);font-weight:bold}
+.section-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+#toast{position:fixed;right:18px;bottom:18px;background:#211747;color:white;padding:12px 16px;border-radius:10px;display:none;box-shadow:0 8px 30px #0002;z-index:5}
+footer{padding:12px 26px;color:var(--muted);font-size:12px;text-align:center}
+@media(max-width:760px){.layout{display:block}nav{width:100%;display:flex;overflow:auto;padding:8px}nav button{white-space:nowrap;width:auto}main{padding:15px}.section-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><div><strong>✦ Maia Dropshipping</strong><br><small>Painel pessoal de gestão — versão funcional local</small></div><span>Área administrativa</span></header>
+<div class="layout">
+<nav>
+<button class="active" data-page="inicio">▦ Visão geral</button>
+<button data-page="produtos">▣ Produtos</button>
+<button data-page="fornecedores">♙ Fornecedores</button>
+<button data-page="pedidos">▤ Pedidos</button>
+<button data-page="financeiro">R$ Financeiro</button>
+<button data-page="integracoes">⇄ Integrações</button>
+</nav>
+<main>
+<section id="inicio">
+<h1>Visão geral</h1><div class="sub">Resumo da sua operação Maia Dropshipping.</div>
+<div class="notice"><b>Versão local:</b> os cadastros ficam salvos neste navegador e neste computador. Ainda não há conexão com marketplaces, fornecedores, pagamentos ou entregas reais. Use dados de teste nesta versão.</div>
+<div class="cards">
+<div class="card"><span>Produtos cadastrados</span><b id="kProducts">0</b></div>
+<div class="card"><span>Fornecedores cadastrados</span><b id="kSuppliers">0</b></div>
+<div class="card"><span>Pedidos registrados</span><b id="kOrders">0</b></div>
+<div class="card"><span>Unidades em estoque</span><b id="kStock">0</b></div>
+<div class="card"><span>Vendas registradas</span><b id="kRevenue">R$ 0,00</b></div>
+<div class="card"><span>Lucro estimado</span><b id="kProfit">R$ 0,00</b></div>
+</div>
+<div class="panel"><h3>Atalhos</h3><div class="row-actions">
+<button class="action" data-goto="produtos">Cadastrar produto</button>
+<button class="action secondary" data-goto="fornecedores">Cadastrar fornecedor</button>
+<button class="action secondary" data-goto="pedidos">Registrar pedido</button>
+</div></div>
+<div class="panel"><h3>Últimos pedidos</h3><div id="recentOrders"></div></div>
+</section>
+
+<section id="produtos" class="hidden">
+<h1>Produtos</h1><div class="sub">Cadastre e controle seus produtos, custos, preços e estoque.</div>
+<div class="panel">
+<h3 id="productFormTitle">Novo produto</h3>
+<form id="productForm">
+<input type="hidden" id="productId">
+<label>Nome do produto<input id="productName" required maxlength="120" placeholder="Ex.: Fone Bluetooth"></label>
+<label>SKU / Código<input id="productSku" required maxlength="80" placeholder="Ex.: FONE-001"></label>
+<label>Fornecedor<select id="productSupplier"><option value="">Sem fornecedor vinculado</option></select></label>
+<label>Custo unitário (R$)<input id="productCost" type="number" min="0" step="0.01" required placeholder="0,00"></label>
+<label>Preço de venda (R$)<input id="productPrice" type="number" min="0" step="0.01" required placeholder="0,00"></label>
+<label>Estoque disponível<input id="productStock" type="number" min="0" step="1" required value="0"></label>
+<div style="align-self:end"><button class="action" type="submit">Salvar produto</button> <button class="action secondary" type="button" id="cancelProductEdit">Limpar</button></div>
+</form></div>
+<div class="panel"><div class="toolbar"><h3>Catálogo</h3><input id="productSearch" placeholder="Buscar produto ou SKU" style="max-width:280px"></div><div id="productsTable"></div></div>
+</section>
+
+<section id="fornecedores" class="hidden">
+<h1>Fornecedores</h1><div class="sub">Organize os parceiros e os dados necessários para futuras integrações.</div>
+<div class="panel"><h3 id="supplierFormTitle">Novo fornecedor</h3>
+<form id="supplierForm">
+<input type="hidden" id="supplierId">
+<label>Nome do fornecedor<input id="supplierName" required maxlength="120" placeholder="Ex.: B2DROP"></label>
+<label>Contato / e-mail<input id="supplierContact" maxlength="120" placeholder="Contato comercial"></label>
+<label>Site / portal<input id="supplierWebsite" maxlength="300" placeholder="https://..."></label>
+<label>Modelo de atendimento<select id="supplierModel"><option>Dropshipping / envio direto</option><option>Atacado / revenda</option><option>Outro / a confirmar</option></select></label>
+<label>Observações<textarea id="supplierNotes" maxlength="1000" placeholder="API, regras, prazos, devoluções..."></textarea></label>
+<div style="align-self:end"><button class="action" type="submit">Salvar fornecedor</button> <button class="action secondary" type="button" id="cancelSupplierEdit">Limpar</button></div>
+</form></div>
+<div class="panel"><h3>Fornecedores cadastrados</h3><div id="suppliersTable"></div></div>
+</section>
+
+<section id="pedidos" class="hidden">
+<h1>Pedidos</h1><div class="sub">Registre vendas de teste e acompanhe o custo e o resultado estimado.</div>
+<div class="notice">Registrar um pedido nesta versão não realiza uma compra no fornecedor nem envia nada ao marketplace. O estoque será reservado no cadastro local quando o pedido for criado e devolvido se for cancelado.</div>
+<div class="panel"><h3>Novo pedido</h3>
+<form id="orderForm">
+<label>Canal de venda<select id="orderChannel"><option>Manual</option><option>Mercado Livre</option><option>Shopee</option><option>Amazon</option><option>Magalu</option><option>Loja virtual</option></select></label>
+<label>Nome do cliente<input id="orderCustomer" required maxlength="120" placeholder="Cliente de teste"></label>
+<label>Produto<select id="orderProduct" required></select></label>
+<label>Quantidade<input id="orderQty" type="number" min="1" step="1" value="1" required></label>
+<label>Taxas do canal (R$)<input id="orderFees" type="number" min="0" step="0.01" value="0"></label>
+<label>Frete pago por você (R$)<input id="orderShipping" type="number" min="0" step="0.01" value="0"></label>
+<div style="align-self:end"><button class="action" type="submit">Registrar pedido</button></div>
+</form></div>
+<div class="panel"><h3>Pedidos registrados</h3><div id="ordersTable"></div></div>
+</section>
+
+<section id="financeiro" class="hidden">
+<h1>Financeiro</h1><div class="sub">Acompanhamento estimado com base nos pedidos cadastrados.</div>
+<div class="cards">
+<div class="card"><span>Receita de pedidos ativos</span><b id="fRevenue">R$ 0,00</b></div>
+<div class="card"><span>Custo dos produtos</span><b id="fCosts">R$ 0,00</b></div>
+<div class="card"><span>Taxas e fretes informados</span><b id="fExpenses">R$ 0,00</b></div>
+<div class="card"><span>Resultado estimado</span><b id="fNet">R$ 0,00</b></div>
+</div>
+<div class="notice">Este resumo é gerencial e não substitui contabilidade. Não inclui impostos, anúncios, devoluções ou despesas que você não tenha informado. Pedidos cancelados não entram nos totais.</div>
+<div class="panel"><h3>Resumo por pedido</h3><div id="financeTable"></div></div>
+</section>
+
+<section id="integracoes" class="hidden">
+<h1>Integrações</h1><div class="sub">Canais planejados para uma etapa posterior.</div>
+<div class="cards">
+<div class="card"><span>Marketplace</span><b style="font-size:18px">Mercado Livre</b><p class="tag gray">Não conectado</p></div>
+<div class="card"><span>Marketplace</span><b style="font-size:18px">Shopee</b><p class="tag gray">Não conectado</p></div>
+<div class="card"><span>Marketplace</span><b style="font-size:18px">Amazon</b><p class="tag gray">Não conectado</p></div>
+<div class="card"><span>Marketplace</span><b style="font-size:18px">Magalu</b><p class="tag gray">Não conectado</p></div>
+<div class="card"><span>Fornecedor</span><b style="font-size:18px">B2DROP</b><p class="tag gray">Não conectado</p></div>
+<div class="card"><span>Fornecedor</span><b style="font-size:18px">WeDrop</b><p class="tag gray">Não conectado</p></div>
+</div>
+<div class="notice">As conexões serão desenvolvidas na Etapa 2, após a conclusão e validação da interface e das funções internas. Nenhum canal ou fornecedor está conectado nesta versão.</div>
+</section>
+</main></div>
+<footer>Maia Dropshipping · Ferramenta pessoal · Dados salvos localmente neste navegador</footer>
+<div id="toast" role="status" aria-live="polite"></div>
+<script>
+(()=> {
+'use strict';
+const KEY='maiaDropshippingLocalV1';
+const emptyDB=()=>({products:[],suppliers:[],orders:[]});
+let db;
+try{db=JSON.parse(localStorage.getItem(KEY))||emptyDB()}catch(e){db=emptyDB()}
+if(!db.products||!db.suppliers||!db.orders)db=emptyDB();
+const $=id=>document.getElementById(id);
+const money=v=>(Number(v)||0).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const save=()=>{localStorage.setItem(KEY,JSON.stringify(db));render()};
+let toastTimer;
+function toast(msg){const t=$('toast');t.textContent=msg;t.style.display='block';clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.style.display='none',2600)}
+function go(page){document.querySelectorAll('main section').forEach(s=>s.classList.toggle('hidden',s.id!==page));document.querySelectorAll('nav button[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===page));}
+document.querySelectorAll('nav button[data-page]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.page)));
+document.querySelectorAll('[data-goto]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.goto)));
+function supplierName(id){return db.suppliers.find(s=>s.id===id)?.name||'Não vinculado'}
+function renderSelects(){
+ $('productSupplier').innerHTML='<option value="">Sem fornecedor vinculado</option>'+db.suppliers.map(s=>`<option value="${s.id}">${esc(s.name)}</option>`).join('');
+ $('orderProduct').innerHTML=db.products.filter(p=>p.active!==false).map(p=>`<option value="${p.id}">${esc(p.name)} · estoque ${p.stock} · ${money(p.price)}</option>`).join('');
+ if(!$('orderProduct').options.length)$('orderProduct').innerHTML='<option value="">Cadastre um produto primeiro</option>';
+}
+function tableOrEmpty(rows,headers){return rows.length?`<table><thead><tr>${headers.map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>${rows.join('')}</tbody></table>`:'<div class="empty">Nenhum registro cadastrado ainda.</div>'}
+function renderProducts(){
+ const q=$('productSearch').value.toLowerCase();
+ const rows=db.products.filter(p=>(p.name+' '+p.sku).toLowerCase().includes(q)).map(p=>`<tr><td><b>${esc(p.name)}</b><div class="small muted">${esc(p.sku)}</div></td><td>${esc(supplierName(p.supplierId))}</td><td>${money(p.cost)}</td><td>${p.stock}</td><td>${p.active===false?'<span class="tag gray">Inativo</span>':'<span class="tag">Ativo</span>'}</td><td><div class="row-actions"><button class="action secondary" data-edit-product="${p.id}">Editar</button><button class="action danger" data-delete-product="${p.id}">Excluir</button></div></td></tr>`);
+ $('productsTable').innerHTML=tableOrEmpty(rows,['Produto / SKU','Fornecedor','Custo','Estoque','Status','Ações']);
+ document.querySelectorAll('[data-edit-product]').forEach(b=>b.onclick=()=>editProduct(b.dataset.editProduct));
+ document.querySelectorAll('[data-delete-product]').forEach(b=>b.onclick=()=>deleteProduct(b.dataset.deleteProduct));
+}
+function renderSuppliers(){
+ const rows=db.suppliers.map(s=>`<tr><td><b>${esc(s.name)}</b><div class="small muted">${esc(s.model||'')}</div></td><td>${esc(s.contact||'—')}</td><td>${s.website?`<a href="${esc(s.website)}" target="_blank" rel="noopener">Abrir portal</a>`:'—'}</td><td>${db.products.filter(p=>p.supplierId===s.id).length}</td><td><div class="row-actions"><button class="action secondary" data-edit-supplier="${s.id}">Editar</button><button class="action danger" data-delete-supplier="${s.id}">Excluir</button></div></td></tr>`);
+ $('suppliersTable').innerHTML=tableOrEmpty(rows,['Fornecedor','Contato','Site','Produtos vinculados','Ações']);
+ document.querySelectorAll('[data-edit-supplier]').forEach(b=>b.onclick=()=>editSupplier(b.dataset.editSupplier));
+ document.querySelectorAll('[data-delete-supplier]').forEach(b=>b.onclick=()=>deleteSupplier(b.dataset.deleteSupplier));
+}
+function orderProfit(o){return o.total-o.costTotal-o.fees-o.shipping}
+function renderOrders(){
+ const rows=db.orders.slice().reverse().map(o=>`<tr><td><b>${esc(o.id.slice(0,8).toUpperCase())}</b><div class="small muted">${new Date(o.createdAt).toLocaleString('pt-BR')}</div></td><td>${esc(o.channel)}</td><td>${esc(o.customer)}</td><td>${esc(o.items.map(i=>i.name+' × '+i.quantity).join(', '))}</td><td>${money(o.total)}</td><td>${money(orderProfit(o))}</td><td><select data-status="${o.id}">${['Novo','Aguardando pagamento','Pago','Enviado','Entregue','Cancelado'].map(x=>`<option ${o.status===x?'selected':''}>${x}</option>`).join('')}</select></td></tr>`);
+ $('ordersTable').innerHTML=tableOrEmpty(rows,['Pedido','Canal','Cliente','Itens','Venda','Resultado*','Status']);
+ document.querySelectorAll('[data-status]').forEach(sel=>sel.onchange=()=>changeStatus(sel.dataset.status,sel.value));
+}
+function renderFinance(){
+ const active=db.orders.filter(o=>o.status!=='Cancelado');
+ const revenue=active.reduce((a,o)=>a+o.total,0),cost=active.reduce((a,o)=>a+o.costTotal,0),expenses=active.reduce((a,o)=>a+o.fees+o.shipping,0);
+ $('fRevenue').textContent=money(revenue);$('fCosts').textContent=money(cost);$('fExpenses').textContent=money(expenses);$('fNet').textContent=money(revenue-cost-expenses);
+ const rows=active.slice().reverse().map(o=>`<tr><td>${esc(o.id.slice(0,8).toUpperCase())}</td><td>${esc(o.customer)}</td><td>${money(o.total)}</td><td>${money(o.costTotal)}</td><td>${money(o.fees+o.shipping)}</td><td class="profit">${money(orderProfit(o))}</td></tr>`);
+ $('financeTable').innerHTML=tableOrEmpty(rows,['Pedido','Cliente','Receita','Custo produto','Taxas + frete','Resultado estimado']);
+}
+function renderDashboard(){
+ const active=db.orders.filter(o=>o.status!=='Cancelado');
+ $('kProducts').textContent=db.products.length;$('kSuppliers').textContent=db.suppliers.length;$('kOrders').textContent=db.orders.length;
+ $('kStock').textContent=db.products.reduce((a,p)=>a+p.stock,0);
+ $('kRevenue').textContent=money(active.reduce((a,o)=>a+o.total,0));
+ $('kProfit').textContent=money(active.reduce((a,o)=>a+orderProfit(o),0));
+ const recent=active.slice(-5).reverse().map(o=>`<tr><td>${esc(o.id.slice(0,8).toUpperCase())}</td><td>${esc(o.customer)}</td><td>${esc(o.channel)}</td><td>${money(o.total)}</td><td>${esc(o.status)}</td></tr>`);
+ $('recentOrders').innerHTML=tableOrEmpty(recent,['Pedido','Cliente','Canal','Venda','Status']);
+}
+function render(){renderSelects();renderProducts();renderSuppliers();renderOrders();renderFinance();renderDashboard()}
+function resetProduct(){ $('productForm').reset();$('productId').value='';$('productStock').value=0;$('productFormTitle').textContent='Novo produto'}
+function editProduct(id){const p=db.products.find(x=>x.id===id);if(!p)return;$('productId').value=p.id;$('productName').value=p.name;$('productSku').value=p.sku;$('productSupplier').value=p.supplierId||'';$('productCost').value=p.cost;$('productPrice').value=p.price;$('productStock').value=p.stock;$('productFormTitle').textContent='Editar produto';go('produtos');window.scrollTo({top:0,behavior:'smooth'})}
+function deleteProduct(id){if(db.orders.some(o=>o.items.some(i=>i.productId===id))){toast('Produto usado em pedido. Não pode ser excluído.');return}if(!confirm('Excluir este produto?'))return;db.products=db.products.filter(p=>p.id!==id);save();toast('Produto excluído.')}
+$('productForm').onsubmit=e=>{e.preventDefault();const id=$('productId').value;const p={id:id||crypto.randomUUID(),name:$('productName').value.trim(),sku:$('productSku').value.trim(),supplierId:$('productSupplier').value||null,cost:Number($('productCost').value),price:Number($('productPrice').value),stock:Number($('productStock').value),active:true};if(p.price<0||p.cost<0||p.stock<0||!Number.isInteger(p.stock)){toast('Confira custo, preço e estoque.');return}if(db.products.some(x=>x.sku.toLowerCase()===p.sku.toLowerCase()&&x.id!==id)){toast('Já existe um produto com esse SKU.');return}if(id){const ix=db.products.findIndex(x=>x.id===id);db.products[ix]={...db.products[ix],...p}}else db.products.push(p);save();resetProduct();toast('Produto salvo com sucesso.')};
+$('cancelProductEdit').onclick=resetProduct;$('productSearch').oninput=renderProducts;
+function resetSupplier(){$('supplierForm').reset();$('supplierId').value='';$('supplierFormTitle').textContent='Novo fornecedor'}
+function editSupplier(id){const s=db.suppliers.find(x=>x.id===id);if(!s)return;$('supplierId').value=s.id;$('supplierName').value=s.name;$('supplierContact').value=s.contact||'';$('supplierWebsite').value=s.website||'';$('supplierModel').value=s.model||'Dropshipping / envio direto';$('supplierNotes').value=s.notes||'';$('supplierFormTitle').textContent='Editar fornecedor';go('fornecedores');window.scrollTo({top:0,behavior:'smooth'})}
+function deleteSupplier(id){if(db.products.some(p=>p.supplierId===id)){toast('Desvincule os produtos antes de excluir o fornecedor.');return}if(!confirm('Excluir este fornecedor?'))return;db.suppliers=db.suppliers.filter(s=>s.id!==id);save();toast('Fornecedor excluído.')}
+$('supplierForm').onsubmit=e=>{e.preventDefault();const id=$('supplierId').value;const s={id:id||crypto.randomUUID(),name:$('supplierName').value.trim(),contact:$('supplierContact').value.trim(),website:$('supplierWebsite').value.trim(),model:$('supplierModel').value,notes:$('supplierNotes').value.trim()};if(id){const ix=db.suppliers.findIndex(x=>x.id===id);db.suppliers[ix]=s}else db.suppliers.push(s);save();resetSupplier();toast('Fornecedor salvo com sucesso.')};
+$('cancelSupplierEdit').onclick=resetSupplier;
+$('orderForm').onsubmit=e=>{e.preventDefault();const p=db.products.find(x=>x.id===$('orderProduct').value);const qty=Number($('orderQty').value);if(!p){toast('Cadastre um produto antes de registrar pedidos.');return}if(!Number.isInteger(qty)||qty<1||qty>p.stock){toast('Quantidade inválida ou estoque insuficiente.');return}const order={id:crypto.randomUUID(),channel:$('orderChannel').value,customer:$('orderCustomer').value.trim(),items:[{productId:p.id,name:p.name,quantity:qty,unitPrice:p.price,unitCost:p.cost}],total:+(p.price*qty).toFixed(2),costTotal:+(p.cost*qty).toFixed(2),fees:Number($('orderFees').value)||0,shipping:Number($('orderShipping').value)||0,status:'Novo',createdAt:new Date().toISOString(),stockReturned:false};p.stock-=qty;db.orders.push(order);save();$('orderForm').reset();$('orderQty').value=1;toast('Pedido registrado. Estoque local reservado.')};
+function changeStatus(id,status){const o=db.orders.find(x=>x.id===id);if(!o)return;if(status==='Cancelado'&&o.status!=='Cancelado'&&!o.stockReturned){for(const item of o.items){const p=db.products.find(x=>x.id===item.productId);if(p)p.stock+=item.quantity}o.stockReturned=true}else if(o.status==='Cancelado'&&status!=='Cancelado'&&o.stockReturned){for(const item of o.items){const p=db.products.find(x=>x.id===item.productId);if(p){if(p.stock<item.quantity){toast('Estoque insuficiente para reativar o pedido.');selReset();return}p.stock-=item.quantity}}o.stockReturned=false}o.status=status;save();toast('Status do pedido atualizado.');function selReset(){render()}}
+render();
+})();
+</script>
+</body></html>
