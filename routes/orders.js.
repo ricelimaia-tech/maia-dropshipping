@@ -1,0 +1,12 @@
+const express = require("express");
+const router = express.Router();
+
+router.get("/", (_req, res) => {
+  res.json({
+    success: true,
+    message: "Área de pedidos preparada. A integração com marketplaces ainda não está conectada.",
+    pedidos: []
+  });
+});
+
+module.exports = router;
